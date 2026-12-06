@@ -12,7 +12,7 @@ function renderGallery(nextType) {
  type = nextType; active = 0; userPaused = new Set();
  tabs.forEach(tab => {const selected = tab.dataset.type === type;tab.setAttribute('aria-selected',selected);tab.tabIndex = selected ? 0 : -1;});
  document.querySelector('#gallery-panel').setAttribute('aria-labelledby',`tab-${type}`);
- track.innerHTML = collection[type].map((item,index) => `<article class="slide" data-index="${index}" aria-label="${escapeHtml(item.title)}"><div class="card"><div class="media">${type === 'photos' ? `<img src="${item.src}" alt="${escapeHtml(item.alt)}" draggable="false" decoding="async" ${index === 0 ? 'fetchpriority="high"' : 'loading="lazy"'}>` : `<video data-src="${item.src}" poster="${item.poster}" muted loop playsinline preload="none" aria-label="${escapeHtml(item.alt)}"></video><button class="play-pause" data-pause="${index}" aria-label="Lire la vidéo">${playIcon}</button><span class="time-tag">${item.duration}</span>`}<button class="open-media" data-open="${index}" aria-label="Ouvrir ${escapeHtml(item.title)} en grand"></button><span class="media-tag">${type === 'photos' ? 'PHOTO' : 'VIDÉO'}</span></div><div class="card-caption"><p>${escapeHtml(item.title)}</p><button class="expand" data-open="${index}" aria-label="Agrandir ${escapeHtml(item.title)}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 3H3v4M13 3h4v4M17 13v4h-4M7 17H3v-4"/></svg></button></div></div></article>`).join('');
+ track.innerHTML = collection[type].map((item,index) => `<article class="slide" data-index="${index}" aria-label="${escapeHtml(item.title)}"><div class="card"><div class="media">${type === 'photos' ? `<img src="${item.src}" alt="${escapeHtml(item.alt)}" draggable="false" decoding="async" ${index === 0 ? 'fetchpriority="high"' : 'loading="lazy"'}>` : `<video data-src="${item.src}" poster="${item.poster}" muted loop playsinline preload="none" aria-label="${escapeHtml(item.alt)}"></video><button class="play-pause" data-pause="${index}" aria-label="Play video">${playIcon}</button><span class="time-tag">${item.duration}</span>`}<button class="open-media" data-open="${index}" aria-label="Open ${escapeHtml(item.title)} in full view"></button><span class="media-tag">${type === 'photos' ? 'PHOTO' : 'VIDEO'}</span></div><div class="card-caption"><p>${escapeHtml(item.title)}</p><button class="expand" data-open="${index}" aria-label="Enlarge ${escapeHtml(item.title)}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 3H3v4M13 3h4v4M17 13v4h-4M7 17H3v-4"/></svg></button></div></div></article>`).join('');
  track.querySelectorAll('video').forEach(video => {video.muted=true;video.addEventListener('play',()=>updatePlayButton(video));video.addEventListener('pause',()=>updatePlayButton(video));});
  track.classList.remove('switching');
  void track.offsetWidth;
@@ -20,7 +20,7 @@ function renderGallery(nextType) {
  track.scrollTo({left:0,behavior:'instant'});
  requestAnimationFrame(() => {paint();syncActive(true);});
 }
-function updatePlayButton(video) {const button=video.closest('.media').querySelector('.play-pause');button.innerHTML=video.paused?playIcon:pauseIcon;button.setAttribute('aria-label',video.paused?'Lire la vidéo':'Mettre la vidéo en pause');}
+function updatePlayButton(video) {const button=video.closest('.media').querySelector('.play-pause');button.innerHTML=video.paused?playIcon:pauseIcon;button.setAttribute('aria-label',video.paused?'Play video':'Pause video');}
 function paint() {
  const center=track.scrollLeft+track.clientWidth/2;
  let nearest=0,distance=Infinity;

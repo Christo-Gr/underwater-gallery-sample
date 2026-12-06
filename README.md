@@ -1,5 +1,7 @@
-# Méta Pacific — Sous la surface
+# Meta Pacific — Beneath the surface
 
-Galerie de 19 photographies et 22 films sous-marins. Navigation horizontale, onglets Photos et Vidéos, visionneuse plein écran.
+An underwater gallery featuring 19 photographs and 22 full-length films. Horizontal browsing, Photos and Videos tabs, and a full-screen viewer.
 
-Médias fournis par le propriétaire. Tous droits réservés à leurs titulaires respectifs.
+Images are optimized for the web; films use 1080p H.264 and load on demand. Original source files are preserved.
+
+Media supplied by the repository owner. All rights remain with their respective holders.
